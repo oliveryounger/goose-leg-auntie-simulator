@@ -1,0 +1,1913 @@
+<!doctype html>
+<!--
+---
+owner: Bauhinia AI
+status: draft
+last_updated: 2026-06-27
+confidentiality: internal-public
+source: User request; public news reports on the "goose leg auntie" meme from CCTV, Chinanews, and The Paper.
+---
+
+Public source references used for meme beats:
+- https://news.cctv.com/2023/11/28/ARTIhRtg6rWROtj292ukXgn6231128.shtml
+- https://www.chinanews.com.cn/sh/2023/12-01/10120768.shtml
+- https://m.thepaper.cn/newsDetail_forward_33348877
+-->
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#10151f">
+  <meta name="description" content="手机竖版梗小游戏：鹅腿阿姨模拟器，清北人大争腿战、透明贴标、国贸鉴腿委员会。">
+  <meta property="og:title" content="鹅腿阿姨模拟器">
+  <meta property="og:description" content="今晚九点开摊，守住信任，把热度烤到爆。">
+  <title>鹅腿阿姨模拟器</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #141820;
+      --muted: #5e6572;
+      --line: #d9dee7;
+      --paper: #fffdf8;
+      --sheet: #ffffff;
+      --night: #10151f;
+      --road: #354050;
+      --amber: #f1b641;
+      --red: #d83a31;
+      --green: #16825b;
+      --blue: #245aa6;
+      --violet: #6a4fb0;
+      --cyan: #35a7a0;
+      --shadow: 0 14px 34px rgba(16, 21, 31, 0.18);
+      --radius: 8px;
+      --safe-bottom: env(safe-area-inset-bottom, 0px);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html,
+    body {
+      min-height: 100%;
+      width: 100%;
+      overflow-x: hidden;
+    }
+
+    body {
+      margin: 0;
+      color: var(--ink);
+      background:
+        linear-gradient(135deg, rgba(20, 24, 32, 0.08) 25%, transparent 25%) 0 0 / 18px 18px,
+        #e9edf3;
+      font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      letter-spacing: 0;
+      overscroll-behavior: none;
+    }
+
+    button {
+      border: 0;
+      color: inherit;
+      font: inherit;
+      letter-spacing: 0;
+      touch-action: manipulation;
+      cursor: pointer;
+    }
+
+    button:disabled {
+      cursor: not-allowed;
+      opacity: 0.45;
+      filter: grayscale(0.4);
+    }
+
+    .page {
+      min-height: 100dvh;
+      display: grid;
+      place-items: stretch center;
+    }
+
+    .phone {
+      width: min(100vw, 390px);
+      max-width: 100%;
+      min-height: 100dvh;
+      display: grid;
+      grid-template-rows: auto auto minmax(260px, 1fr) auto;
+      background: #f6f3ea;
+      border-left: 1px solid rgba(20, 24, 32, 0.12);
+      border-right: 1px solid rgba(20, 24, 32, 0.12);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hud {
+      padding: max(10px, env(safe-area-inset-top, 0px)) 12px 8px;
+      background: var(--night);
+      color: #fff;
+      border-bottom: 2px solid #000;
+    }
+
+    .title-row {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .brand {
+      min-width: 0;
+      overflow: hidden;
+    }
+
+    .brand strong {
+      display: block;
+      font-size: 22px;
+      line-height: 1.02;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .brand span {
+      display: block;
+      margin-top: 2px;
+      color: #c6cfda;
+      font-size: 12px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .round-actions {
+      display: flex;
+      gap: 7px;
+    }
+
+    .icon-btn {
+      width: 38px;
+      height: 38px;
+      display: grid;
+      place-items: center;
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      background: rgba(255, 255, 255, 0.08);
+      color: #fff;
+    }
+
+    .icon-btn svg {
+      width: 19px;
+      height: 19px;
+      pointer-events: none;
+    }
+
+    .score-row {
+      margin-top: 9px;
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 7px;
+    }
+
+    .score-box {
+      min-width: 0;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      background: rgba(255, 255, 255, 0.08);
+      padding: 7px;
+    }
+
+    .score-box small {
+      display: block;
+      color: #c6cfda;
+      font-size: 11px;
+      line-height: 1;
+    }
+
+    .score-box b {
+      display: block;
+      margin-top: 5px;
+      font-size: 18px;
+      line-height: 1;
+      white-space: nowrap;
+    }
+
+    .bar {
+      height: 5px;
+      margin-top: 7px;
+      background: rgba(255, 255, 255, 0.16);
+      overflow: hidden;
+    }
+
+    .bar span {
+      display: block;
+      height: 100%;
+      width: var(--value, 0%);
+      background: var(--accent, var(--amber));
+      transition: width 120ms linear;
+    }
+
+    .hotline {
+      height: 34px;
+      display: flex;
+      align-items: center;
+      overflow: hidden;
+      border-bottom: 1px solid var(--line);
+      background: #fff;
+      color: var(--ink);
+      white-space: nowrap;
+    }
+
+    .hotline-track {
+      display: flex;
+      gap: 22px;
+      min-width: max-content;
+      padding-left: 100%;
+      animation: marquee 24s linear infinite;
+      font-size: 13px;
+    }
+
+    .hotline b {
+      color: var(--red);
+      font-weight: 900;
+    }
+
+    @keyframes marquee {
+      to {
+        transform: translateX(-100%);
+      }
+    }
+
+    .stage-zone {
+      min-height: 0;
+      padding: 10px 10px 8px;
+      display: grid;
+      grid-template-rows: auto minmax(190px, 1fr) auto;
+      gap: 8px;
+    }
+
+    .mission {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 8px;
+      align-items: center;
+      background: #fff;
+      border: 1px solid var(--line);
+      box-shadow: 4px 4px 0 rgba(20, 24, 32, 0.08);
+      padding: 9px;
+    }
+
+    .mission small {
+      display: block;
+      color: var(--muted);
+      font-size: 11px;
+      line-height: 1.1;
+    }
+
+    .mission b {
+      display: block;
+      margin-top: 3px;
+      font-size: 14px;
+      line-height: 1.2;
+      overflow-wrap: anywhere;
+    }
+
+    .mission .reward {
+      min-width: 74px;
+      padding: 6px 7px;
+      text-align: center;
+      background: #fff2bf;
+      border: 1px solid #e0bf62;
+      font-size: 12px;
+      font-weight: 900;
+    }
+
+    .stage-card {
+      min-height: 190px;
+      position: relative;
+      border: 2px solid #111;
+      background: #bfd1dd;
+      box-shadow: 6px 6px 0 rgba(20, 24, 32, 0.14);
+      overflow: hidden;
+    }
+
+    canvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+      min-height: 190px;
+    }
+
+    .float-pop {
+      position: absolute;
+      left: 50%;
+      top: 24px;
+      transform: translateX(-50%) translateY(-6px);
+      padding: 6px 10px;
+      color: #fff;
+      background: #111;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      font-size: 13px;
+      font-weight: 900;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .float-pop.show {
+      animation: pop 760ms ease-out;
+    }
+
+    @keyframes pop {
+      0% {
+        opacity: 0;
+        transform: translateX(-50%) translateY(10px) scale(0.94);
+      }
+      18%,
+      78% {
+        opacity: 1;
+      }
+      100% {
+        opacity: 0;
+        transform: translateX(-50%) translateY(-18px) scale(1);
+      }
+    }
+
+    .queue-strip {
+      display: grid;
+      grid-auto-flow: column;
+      grid-auto-columns: minmax(142px, 1fr);
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 2px;
+      scroll-snap-type: x proximity;
+    }
+
+    .order-card {
+      scroll-snap-align: start;
+      border: 1px solid var(--line);
+      background: #fff;
+      padding: 8px;
+      min-height: 112px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .order-card.active {
+      border-color: #111;
+      box-shadow: inset 0 0 0 2px #111;
+    }
+
+    .order-card::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 5px;
+      background: var(--campus, var(--blue));
+    }
+
+    .order-top {
+      display: flex;
+      justify-content: space-between;
+      gap: 6px;
+      padding-left: 5px;
+      font-size: 12px;
+      line-height: 1.1;
+    }
+
+    .order-top b {
+      overflow-wrap: anywhere;
+    }
+
+    .order-top time {
+      flex: 0 0 auto;
+      color: var(--red);
+      font-weight: 900;
+    }
+
+    .order-line {
+      margin: 7px 0 8px 5px;
+      font-size: 12px;
+      line-height: 1.28;
+      color: #2e3440;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .need-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      margin-left: 5px;
+    }
+
+    .need {
+      padding: 3px 6px;
+      border: 1px solid #c9ced8;
+      background: #f7f8fb;
+      color: #343b48;
+      font-size: 11px;
+      line-height: 1;
+      font-weight: 750;
+    }
+
+    .patience {
+      height: 5px;
+      margin: 8px 0 0 5px;
+      background: #e9edf3;
+      overflow: hidden;
+    }
+
+    .patience span {
+      display: block;
+      height: 100%;
+      width: var(--left, 100%);
+      background: var(--campus, var(--blue));
+    }
+
+    .control-deck {
+      padding: 9px 10px calc(10px + var(--safe-bottom));
+      background: #fff;
+      border-top: 2px solid #111;
+      box-shadow: 0 -12px 28px rgba(16, 21, 31, 0.12);
+      display: grid;
+      gap: 8px;
+    }
+
+    .tray-row {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 8px;
+      align-items: stretch;
+    }
+
+    .tray {
+      min-height: 58px;
+      border: 1px dashed #aeb6c4;
+      background: #f8fafc;
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 8px;
+      align-items: center;
+      padding: 8px;
+      min-width: 0;
+    }
+
+    .tray.ready {
+      border-style: solid;
+      border-color: #111;
+      background: #fff8dc;
+    }
+
+    .tray-copy {
+      min-width: 0;
+    }
+
+    .tray-copy b {
+      display: block;
+      font-size: 14px;
+      line-height: 1.15;
+      overflow-wrap: anywhere;
+    }
+
+    .tray-copy span {
+      display: block;
+      margin-top: 3px;
+      color: var(--muted);
+      font-size: 11px;
+      line-height: 1.1;
+    }
+
+    .dispatch {
+      min-width: 106px;
+      min-height: 58px;
+      border: 1px solid #111;
+      background: var(--red);
+      color: #fff;
+      font-weight: 950;
+      box-shadow: 3px 3px 0 rgba(20, 24, 32, 0.25);
+    }
+
+    .leg-icon {
+      width: 34px;
+      height: 39px;
+      display: inline-block;
+      position: relative;
+      transform: rotate(-24deg);
+      flex: 0 0 auto;
+    }
+
+    .leg-icon::before {
+      content: "";
+      position: absolute;
+      left: 3px;
+      top: 0;
+      width: 22px;
+      height: 28px;
+      border: 2px solid #111;
+      border-radius: 54% 46% 48% 52%;
+      background: var(--meat, #c86c32);
+    }
+
+    .leg-icon::after {
+      content: "";
+      position: absolute;
+      left: 17px;
+      top: 22px;
+      width: 8px;
+      height: 16px;
+      border: 2px solid #111;
+      border-top: 0;
+      background: #f4d9ad;
+    }
+
+    .leg-icon.duck {
+      --meat: #b64e3e;
+    }
+
+    .cook-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr 0.82fr;
+      gap: 8px;
+    }
+
+    .cook-btn,
+    .fan-btn {
+      min-height: 56px;
+      border: 1px solid #111;
+      background: #fff2bf;
+      font-weight: 950;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      box-shadow: 3px 3px 0 rgba(20, 24, 32, 0.18);
+      min-width: 0;
+    }
+
+    .cook-btn.duck {
+      background: #dff2e7;
+    }
+
+    .fan-btn {
+      background: #e8e1ff;
+    }
+
+    .cook-btn span:last-child,
+    .fan-btn span {
+      min-width: 0;
+      overflow-wrap: anywhere;
+    }
+
+    .segment-panel {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .seg-group {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 5px;
+      padding: 5px;
+      border: 1px solid var(--line);
+      background: #f8fafc;
+    }
+
+    .seg-btn {
+      min-height: 34px;
+      padding: 5px 3px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: #323946;
+      font-size: 12px;
+      font-weight: 850;
+      overflow-wrap: anywhere;
+    }
+
+    .seg-btn.active {
+      border-color: #111;
+      background: #111;
+      color: #fff;
+    }
+
+    .bottom-stats {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+    }
+
+    .tiny-stat {
+      min-height: 37px;
+      border: 1px solid var(--line);
+      background: #f8fafc;
+      padding: 5px;
+      text-align: center;
+    }
+
+    .tiny-stat small {
+      display: block;
+      color: var(--muted);
+      font-size: 10px;
+      line-height: 1;
+    }
+
+    .tiny-stat b {
+      display: block;
+      margin-top: 4px;
+      font-size: 14px;
+      line-height: 1;
+    }
+
+    .overlay {
+      position: fixed;
+      inset: 0;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+      background: rgba(16, 21, 31, 0.68);
+      z-index: 60;
+    }
+
+    .overlay.show {
+      display: flex;
+    }
+
+    .modal {
+      width: min(360px, calc(100vw - 28px));
+      max-height: calc(100dvh - 28px);
+      overflow: auto;
+      background: var(--paper);
+      border: 2px solid #111;
+      box-shadow: 10px 10px 0 rgba(0, 0, 0, 0.28);
+      padding: 18px;
+    }
+
+    .modal h1,
+    .modal h2 {
+      margin: 0;
+      font-size: clamp(30px, 8.6vw, 50px);
+      line-height: 0.94;
+      overflow-wrap: anywhere;
+    }
+
+    .modal h2 {
+      font-size: clamp(28px, 8vw, 44px);
+    }
+
+    .modal p {
+      margin: 12px 0 0;
+      color: #3d4450;
+      line-height: 1.58;
+      font-size: 15px;
+    }
+
+    .rules {
+      margin-top: 14px;
+      display: grid;
+      gap: 7px;
+    }
+
+    .rule {
+      display: grid;
+      grid-template-columns: 36px 1fr;
+      gap: 9px;
+      align-items: center;
+      border: 1px solid var(--line);
+      background: #fff;
+      padding: 8px;
+    }
+
+    .rule b {
+      width: 36px;
+      height: 36px;
+      display: grid;
+      place-items: center;
+      background: #111;
+      color: #fff;
+      font-size: 18px;
+    }
+
+    .rule span {
+      color: #303744;
+      font-size: 13px;
+      line-height: 1.35;
+    }
+
+    .modal-actions {
+      margin-top: 16px;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    .primary,
+    .secondary {
+      min-height: 46px;
+      border: 1px solid #111;
+      font-weight: 950;
+      box-shadow: 4px 4px 0 rgba(20, 24, 32, 0.18);
+      min-width: 0;
+      overflow-wrap: anywhere;
+    }
+
+    .primary {
+      background: var(--amber);
+    }
+
+    .secondary {
+      background: #fff;
+    }
+
+    .poster {
+      margin-top: 13px;
+      border: 2px solid #111;
+      background:
+        linear-gradient(180deg, #121722 0 34%, #fff2bf 34% 100%);
+      color: #111;
+      padding: 13px;
+      min-height: 260px;
+    }
+
+    .poster-title {
+      color: #fff;
+      min-height: 86px;
+    }
+
+    .poster-title small {
+      display: block;
+      color: #f7d577;
+      font-weight: 900;
+      font-size: 12px;
+    }
+
+    .poster-title b {
+      display: block;
+      margin-top: 8px;
+      font-size: 30px;
+      line-height: 0.98;
+    }
+
+    .poster-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .poster-stat {
+      border: 1px solid #111;
+      background: #fff;
+      padding: 10px;
+    }
+
+    .poster-stat b {
+      display: block;
+      font-size: 25px;
+      line-height: 1;
+    }
+
+    .poster-stat span {
+      display: block;
+      margin-top: 5px;
+      color: var(--muted);
+      font-size: 11px;
+    }
+
+    .share-text {
+      width: 100%;
+      min-height: 116px;
+      resize: vertical;
+      margin-top: 10px;
+      padding: 10px;
+      border: 1px solid var(--line);
+      background: #fff;
+      color: #151922;
+      font: inherit;
+      line-height: 1.45;
+    }
+
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: calc(16px + var(--safe-bottom));
+      transform: translateX(-50%) translateY(10px);
+      opacity: 0;
+      pointer-events: none;
+      z-index: 90;
+      padding: 9px 12px;
+      background: #111;
+      color: #fff;
+      font-size: 13px;
+      transition: opacity 150ms ease, transform 150ms ease;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    @media (max-height: 700px) {
+      .brand strong {
+        font-size: 20px;
+      }
+
+      .score-row {
+        margin-top: 7px;
+      }
+
+      .stage-zone {
+        padding-top: 7px;
+        gap: 6px;
+      }
+
+      .mission {
+        padding: 7px;
+      }
+
+      .stage-card {
+        min-height: 170px;
+      }
+
+      .control-deck {
+        gap: 6px;
+      }
+
+      .cook-btn,
+      .fan-btn {
+        min-height: 50px;
+      }
+    }
+
+    @media (min-width: 760px) {
+      .page {
+        padding: 22px;
+      }
+
+      .phone {
+        min-height: min(860px, calc(100dvh - 44px));
+        border: 2px solid #111;
+        box-shadow: var(--shadow);
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <section class="phone" aria-label="鹅腿阿姨模拟器">
+      <header class="hud">
+        <div class="title-row">
+          <div class="brand">
+            <strong>鹅腿阿姨模拟器</strong>
+            <span>手机竖版 · 海淀夜摊舆情战</span>
+          </div>
+          <div class="round-actions">
+            <button class="icon-btn" data-action="pause" title="暂停/继续" aria-label="暂停/继续">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
+                <path d="M8 5v14M16 5v14"/>
+              </svg>
+            </button>
+            <button class="icon-btn" data-action="restart" title="重新开摊" aria-label="重新开摊">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 12a9 9 0 1 1-2.64-6.36"/>
+                <path d="M21 3v6h-6"/>
+              </svg>
+            </button>
+          </div>
+        </div>
+        <div class="score-row">
+          <div class="score-box">
+            <small>倒计时</small>
+            <b id="timeText">90</b>
+            <div class="bar"><span id="timeBar" style="--accent: var(--blue)"></span></div>
+          </div>
+          <div class="score-box">
+            <small>热度</small>
+            <b id="viralText">0</b>
+            <div class="bar"><span id="viralBar" style="--accent: var(--amber)"></span></div>
+          </div>
+          <div class="score-box">
+            <small>信任</small>
+            <b id="trustText">80</b>
+            <div class="bar"><span id="trustBar" style="--accent: var(--green)"></span></div>
+          </div>
+          <div class="score-box">
+            <small>舆情</small>
+            <b id="heatText">6</b>
+            <div class="bar"><span id="heatBar" style="--accent: var(--red)"></span></div>
+          </div>
+        </div>
+      </header>
+
+      <div class="hotline" aria-live="polite">
+        <div class="hotline-track">
+          <span><b>#清北人大争腿战#</b> 群聊刷新中</span>
+          <span><b>#姨姨腿腿饿饿#</b> 夜宵情绪价值拉满</span>
+          <span><b>#国贸鉴腿委员会#</b> 透明贴标正在抽查</span>
+          <span><b>#两年的时光错付了吗#</b> 老主顾上线</span>
+          <span><b>#20分钟卖空#</b> 饥饿感变传播力</span>
+        </div>
+      </div>
+
+      <section class="stage-zone">
+        <div class="mission">
+          <div>
+            <small>爆梗任务</small>
+            <b id="missionText">连续实标 3 单</b>
+          </div>
+          <div class="reward" id="missionReward">+18 热度</div>
+        </div>
+
+        <div class="stage-card">
+          <canvas id="stage" aria-label="海淀校门夜摊"></canvas>
+          <div class="float-pop" id="floatPop">热度 +12</div>
+        </div>
+
+        <div class="queue-strip" id="ordersList" aria-label="订单队列"></div>
+      </section>
+
+      <section class="control-deck" aria-label="操作台">
+        <div class="tray-row">
+          <div class="tray" id="trayBox">
+            <span class="leg-icon"></span>
+            <div class="tray-copy">
+              <b>包装台空着</b>
+              <span>先上炉，熟了点炉位取出</span>
+            </div>
+          </div>
+          <button class="dispatch" id="dispatchBtn" data-action="dispatch" disabled>派给订单</button>
+        </div>
+
+        <div class="cook-row">
+          <button class="cook-btn" data-action="cook" data-kind="goose">
+            <span class="leg-icon"></span>
+            <span>烤鹅腿</span>
+          </button>
+          <button class="cook-btn duck" data-action="cook" data-kind="duck">
+            <span class="leg-icon duck"></span>
+            <span>烤鸭腿</span>
+          </button>
+          <button class="fan-btn" data-action="fan">
+            <span>扇火</span>
+          </button>
+        </div>
+
+        <div class="segment-panel">
+          <div class="seg-group" id="labelGroup" aria-label="贴标">
+            <button class="seg-btn active" data-action="label" data-label="goose">鹅牌</button>
+            <button class="seg-btn" data-action="label" data-label="duck">鸭牌</button>
+            <button class="seg-btn" data-action="label" data-label="roast">烤腿</button>
+          </div>
+          <div class="seg-group" id="spiceGroup" aria-label="口味">
+            <button class="seg-btn" data-action="spice" data-spice="plain">不辣</button>
+            <button class="seg-btn active" data-action="spice" data-spice="mild">微辣</button>
+            <button class="seg-btn" data-action="spice" data-spice="hot">重辣</button>
+          </div>
+        </div>
+
+        <div class="bottom-stats">
+          <div class="tiny-stat"><small>鹅库存</small><b id="gooseStock">12</b></div>
+          <div class="tiny-stat"><small>鸭库存</small><b id="duckStock">28</b></div>
+          <div class="tiny-stat"><small>连击</small><b id="comboText">x1</b></div>
+          <div class="tiny-stat"><small>流水</small><b id="cashText">0</b></div>
+        </div>
+      </section>
+    </section>
+  </main>
+
+  <div class="overlay show" id="startLayer">
+    <div class="modal">
+      <h1>今晚九点<br>开摊。</h1>
+      <p>手机单手操作版。烤腿、贴标、派给群里，热度到 100 就爆火；信任归零或舆情满格就翻车。</p>
+      <div class="rules">
+        <div class="rule"><b>1</b><span>点“烤鹅腿/烤鸭腿”上炉，熟了以后点画面里的炉位取出。</span></div>
+        <div class="rule"><b>2</b><span>贴标要扛得住截图。鸭腿贴鹅牌热度高，但鉴腿委员会会来。</span></div>
+        <div class="rule"><b>3</b><span>完成爆梗任务会给热度奖励，结算后复制战报发群。</span></div>
+      </div>
+      <div class="modal-actions">
+        <button class="primary" data-action="start">开始开摊</button>
+        <button class="secondary" data-action="practice">先刷热搜</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="overlay" id="resultLayer">
+    <div class="modal">
+      <h2 id="resultTitle">战报</h2>
+      <p id="resultCopy">今晚收摊。</p>
+      <div class="poster" id="poster">
+        <div class="poster-title">
+          <small>鹅腿阿姨模拟器 · 海淀夜摊战报</small>
+          <b id="posterTitle">爆火出圈</b>
+        </div>
+        <div class="poster-grid">
+          <div class="poster-stat"><b id="rViral">0</b><span>热度</span></div>
+          <div class="poster-stat"><b id="rTrust">0</b><span>信任</span></div>
+          <div class="poster-stat"><b id="rHonesty">0%</b><span>透明度</span></div>
+          <div class="poster-stat"><b id="rCash">0</b><span>今晚流水</span></div>
+        </div>
+      </div>
+      <textarea class="share-text" id="shareText" readonly></textarea>
+      <div class="modal-actions">
+        <button class="primary" data-action="copy">复制战报</button>
+        <button class="secondary" data-action="restart">再开一局</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast">已复制</div>
+
+  <script>
+    const $ = (selector) => document.querySelector(selector);
+    const $$ = (selector) => Array.from(document.querySelectorAll(selector));
+    const canvas = $("#stage");
+    const ctx = canvas.getContext("2d");
+
+    const campuses = [
+      { id: "thu", short: "清华", name: "清华东北门", color: "#16825b", line: "工科夜骑队" },
+      { id: "pku", short: "北大", name: "北大西门", color: "#9b2632", line: "未名湖饿饿组" },
+      { id: "ruc", short: "人大", name: "人大东门", color: "#d83a31", line: "两年错付队" },
+      { id: "wudaokou", short: "五道口", name: "五道口路口", color: "#cf8422", line: "追腿骑行队" },
+      { id: "cbd", short: "国贸", name: "国贸群", color: "#245aa6", line: "鉴腿委员会" }
+    ];
+
+    const kindName = { goose: "鹅腿", duck: "鸭腿", any: "烤腿" };
+    const labelName = { goose: "鹅牌", duck: "鸭牌", roast: "烤腿牌" };
+    const spiceName = { plain: "不辣", mild: "微辣", hot: "重辣" };
+
+    const lines = {
+      goose: [
+        "姨姨腿腿饿饿，今晚能不能留一只正统鹅腿。",
+        "清北人大战先别吵，我先下单证明本校主权。",
+        "两年的时光不能错付，来一只热的。",
+        "图书馆闭馆前冲校门口，求一只鹅腿。",
+        "群里已经 500 人，谁吃上谁发战报。"
+      ],
+      duck_ok: [
+        "鸭腿可以，关键要实标，别让鉴腿团抓到。",
+        "今天走透明路线，便宜但要真诚。",
+        "不争名分，给我一只明码标价的腿。",
+        "烤腿局也能爆，前提是别玩文字游戏。",
+        "国贸群已到场，标签写清楚。"
+      ],
+      any: [
+        "不管哪条腿，深夜冒热气就行。",
+        "路过五道口，给室友带一只。",
+        "只想闻到孜然，别让我空手回宿舍。",
+        "还有货吗，群里在等截图。",
+        "压哨也行，越晚越香。"
+      ]
+    };
+
+    const missions = [
+      {
+        key: "honest3",
+        text: "连续实标 3 单",
+        reward: "+18 热度",
+        done: (s) => s.honestStreak >= 3,
+        apply: (s) => { s.viral += 18; s.trust += 6; }
+      },
+      {
+        key: "campus3",
+        text: "清北人大各派 1 单",
+        reward: "+22 热度",
+        done: (s) => ["thu", "pku", "ruc"].every((id) => s.campusServed[id]),
+        apply: (s) => { s.viral += 22; s.heat += 4; }
+      },
+      {
+        key: "duck2",
+        text: "实标鸭腿卖出 2 单",
+        reward: "+15 信任",
+        done: (s) => s.truthfulDuck >= 2,
+        apply: (s) => { s.trust += 15; s.viral += 8; }
+      },
+      {
+        key: "rush2",
+        text: "压哨派送 2 单",
+        reward: "+20 热度",
+        done: (s) => s.rushServe >= 2,
+        apply: (s) => { s.viral += 20; s.combo = Math.min(6, s.combo + 1); }
+      }
+    ];
+
+    const events = [
+      ["清北归属战", "评论区开始争今晚该去哪所校门。", (s) => { s.viral += 8; s.heat += 5; s.nextOrder = 0.2; }],
+      ["国贸鉴腿团", "透明度被抽查，标签越准越能降温。", (s) => { s.heat += s.honesty >= 82 ? -10 : 16; s.trust += s.honesty >= 82 ? 5 : -8; }],
+      ["老主顾发帖", "旧截图被翻出来，口碑回暖。", (s) => { s.trust += 9; s.viral += 5; }],
+      ["20分钟卖空", "短视频开始计时，饥饿感变成传播力。", (s) => { s.viral += 9; s.nextOrder = 0.3; }],
+      ["食堂加入战局", "校内窗口开始对标，群里比较性价比。", (s) => { s.trust += s.honesty > 75 ? 3 : -5; s.heat += 3; }],
+      ["群公告截图", "明码标价被转发，实标玩家加分。", (s) => { s.trust += s.honesty > 88 ? 8 : 2; s.heat -= s.honesty > 88 ? 7 : 0; }]
+    ];
+
+    const makeState = () => ({
+      running: false,
+      paused: false,
+      over: false,
+      duration: 90,
+      timeLeft: 90,
+      viral: 0,
+      trust: 80,
+      heat: 6,
+      cash: 0,
+      stock: { goose: 12, duck: 28 },
+      grill: [null, null, null],
+      tray: null,
+      label: "goose",
+      spice: "mild",
+      orders: [],
+      selectedOrderId: null,
+      nextOrder: 0.2,
+      nextEvent: 11,
+      combo: 1,
+      served: 0,
+      truthful: 0,
+      honesty: 100,
+      honestStreak: 0,
+      truthfulDuck: 0,
+      rushServe: 0,
+      campusServed: {},
+      mission: null,
+      completedMissions: {},
+      best: Number(localStorage.getItem("gooseLegBestMobile") || 0),
+      message: "今晚还没开摊",
+      messageTimer: 0,
+      fanPulse: 0,
+      particles: []
+    });
+
+    let state = makeState();
+    let lastFrame = performance.now();
+    let canvasReady = false;
+
+    function clamp(value, min, max) {
+      return Math.max(min, Math.min(max, value));
+    }
+
+    function pick(list) {
+      return list[Math.floor(Math.random() * list.length)];
+    }
+
+    function buzz(ms = 20) {
+      if (navigator.vibrate) navigator.vibrate(ms);
+    }
+
+    function toast(text) {
+      const el = $("#toast");
+      el.textContent = text;
+      el.classList.add("show");
+      clearTimeout(toast.timer);
+      toast.timer = setTimeout(() => el.classList.remove("show"), 1300);
+    }
+
+    function pop(text) {
+      const el = $("#floatPop");
+      el.textContent = text;
+      el.classList.remove("show");
+      void el.offsetWidth;
+      el.classList.add("show");
+    }
+
+    function say(text) {
+      state.message = text;
+      state.messageTimer = 1.6;
+    }
+
+    function formatTime(seconds) {
+      return String(Math.max(0, Math.ceil(seconds))).padStart(2, "0");
+    }
+
+    function selectMission() {
+      const available = missions.filter((m) => !state.completedMissions[m.key]);
+      state.mission = available.length ? pick(available) : null;
+    }
+
+    function reset(start = false) {
+      state = makeState();
+      selectMission();
+      $("#startLayer").classList.toggle("show", !start);
+      $("#resultLayer").classList.remove("show");
+      state.running = start;
+      state.paused = false;
+      if (start) {
+        spawnOrder(true);
+        spawnOrder(true);
+        say("九点开摊，群聊开始滚动");
+        pop("开摊");
+      }
+      render();
+    }
+
+    function start() {
+      reset(true);
+    }
+
+    function spawnOrder(initial = false) {
+      if (state.orders.length >= 4) return;
+      const campus = pick(campuses);
+      const roll = Math.random();
+      const type = roll < 0.48 ? "goose" : roll < 0.76 ? "duck_ok" : "any";
+      const spice = pick(["plain", "mild", "hot"]);
+      const base = initial ? 22 + Math.random() * 7 : 15 + Math.random() * 12;
+      const order = {
+        id: `${Date.now()}${Math.random().toString(36).slice(2)}`,
+        campus,
+        type,
+        spice,
+        line: pick(lines[type]),
+        deadline: base,
+        maxDeadline: base
+      };
+      state.orders.push(order);
+      if (!state.selectedOrderId) state.selectedOrderId = order.id;
+    }
+
+    function selectedOrder() {
+      return state.orders.find((o) => o.id === state.selectedOrderId) || state.orders[0] || null;
+    }
+
+    function cook(kind) {
+      if (!state.running || state.paused || state.over) return;
+      const free = state.grill.findIndex((slot) => !slot);
+      if (free === -1) {
+        say("炉位满了，先取熟腿");
+        pop("炉位满");
+        return;
+      }
+      if (state.stock[kind] <= 0) {
+        say(`${kindName[kind]}没货了`);
+        pop("没货");
+        return;
+      }
+      state.stock[kind] -= 1;
+      state.grill[free] = {
+        kind,
+        progress: 0,
+        cookTime: kind === "goose" ? 4.8 : 3.7,
+        wobble: Math.random() * 4
+      };
+      buzz(12);
+      say(`${kindName[kind]}上炉`);
+      render();
+    }
+
+    function fan() {
+      if (!state.running || state.paused || state.over) return;
+      const active = state.grill.filter(Boolean);
+      if (!active.length) {
+        say("空炉扇火，只剩夜风");
+        return;
+      }
+      active.forEach((slot) => {
+        slot.progress += 0.16;
+      });
+      state.fanPulse = 0.35;
+      state.heat += 0.8;
+      buzz(15);
+      say("火力上来了");
+    }
+
+    function takeSlot(index) {
+      if (!state.running || state.paused || state.over) return;
+      const slot = state.grill[index];
+      if (!slot) return;
+      if (slot.progress < 1) {
+        say("还没熟，别急");
+        pop("半生");
+        return;
+      }
+      if (state.tray) {
+        say("包装台有货，先派出去");
+        pop("台面满");
+        return;
+      }
+      const burnt = slot.progress > 1.55;
+      state.tray = {
+        kind: slot.kind,
+        label: state.label,
+        spice: state.spice,
+        burnt,
+        code: Math.random().toString(36).slice(2, 6).toUpperCase()
+      };
+      state.grill[index] = null;
+      if (burnt) {
+        state.trust -= 3;
+        state.heat += 2;
+        say("焦边出炉，赶紧救场");
+      } else {
+        say(`${kindName[state.tray.kind]}出炉`);
+      }
+      buzz(20);
+      render();
+    }
+
+    function isTruthful(item) {
+      return item.label === "roast" || item.kind === item.label;
+    }
+
+    function dispatch() {
+      if (!state.running || state.paused || state.over) return;
+      const order = selectedOrder();
+      const item = state.tray;
+      if (!order || !item) return;
+
+      const truthful = isTruthful(item);
+      const spiceHit = item.spice === order.spice;
+      const late = order.deadline / order.maxDeadline < 0.28;
+      let viral = 5;
+      let trust = 0;
+      let heat = 1;
+      let cash = item.kind === "goose" ? 25 : 16;
+      const notes = [];
+
+      if (truthful) {
+        trust += item.label === "roast" ? 3 : 6;
+        viral += item.label === "roast" ? 4 : 7;
+        state.truthful += 1;
+        state.honestStreak += 1;
+        notes.push("实标");
+      } else {
+        viral += 16;
+        trust -= 22;
+        heat += 25;
+        state.honestStreak = 0;
+        notes.push("鉴腿警报");
+      }
+
+      if (order.type === "goose") {
+        if (item.kind === "goose" && item.label === "goose") {
+          viral += 14;
+          trust += 4;
+          cash += 5;
+          notes.push("正统鹅腿");
+        } else if (truthful && item.kind === "duck") {
+          viral += 4;
+          trust += 1;
+          notes.push("坦白鸭腿");
+        } else if (!truthful) {
+          trust -= 6;
+        }
+      }
+
+      if (order.type === "duck_ok") {
+        if (truthful && item.kind === "duck") {
+          viral += 12;
+          trust += 6;
+          cash += 2;
+          state.truthfulDuck += 1;
+          notes.push("透明鸭腿");
+        } else if (truthful) {
+          viral += 5;
+          trust += 2;
+        } else {
+          trust -= 7;
+        }
+      }
+
+      if (order.type === "any") {
+        viral += truthful ? 8 : 3;
+        trust += truthful ? 3 : -4;
+      }
+
+      if (spiceHit) {
+        viral += 5;
+        cash += 2;
+        notes.push("口味命中");
+      } else {
+        trust -= 2;
+        notes.push("口味错台");
+      }
+
+      if (late) {
+        viral += 7;
+        state.rushServe += 1;
+        notes.push("压哨");
+      }
+
+      if (item.burnt) {
+        trust -= 4;
+        viral -= 2;
+        notes.push("焦边");
+      }
+
+      viral = Math.max(0, Math.round(viral * state.combo));
+      state.viral += viral;
+      state.trust += trust;
+      state.heat += heat;
+      state.cash += cash;
+      state.served += 1;
+      state.campusServed[order.campus.id] = true;
+      state.combo = truthful && spiceHit ? Math.min(6, state.combo + 1) : 1;
+      state.tray = null;
+      state.orders = state.orders.filter((o) => o.id !== order.id);
+      state.selectedOrderId = state.orders[0] ? state.orders[0].id : null;
+      state.honesty = state.served ? Math.round((state.truthful / state.served) * 100) : 100;
+      state.message = `${order.campus.short}群：${notes.slice(0, 2).join("，")}，热度 +${viral}`;
+      pop(`热度 +${viral}`);
+      buzz(30);
+      checkMission();
+      spawnOrder();
+      render();
+    }
+
+    function checkMission() {
+      if (!state.mission || state.completedMissions[state.mission.key]) return;
+      if (!state.mission.done(state)) return;
+      const done = state.mission;
+      state.completedMissions[done.key] = true;
+      done.apply(state);
+      pop(`任务完成 ${done.reward}`);
+      say(`爆梗任务完成：${done.text}`);
+      selectMission();
+    }
+
+    function expireOrder(order) {
+      state.orders = state.orders.filter((o) => o.id !== order.id);
+      if (state.selectedOrderId === order.id) state.selectedOrderId = state.orders[0] ? state.orders[0].id : null;
+      state.trust -= order.type === "goose" ? 6 : 4;
+      state.heat += 3;
+      state.combo = 1;
+      say(`${order.campus.short}群流失：腿都凉了`);
+      spawnOrder();
+    }
+
+    function randomEvent() {
+      const [title, text, apply] = pick(events);
+      apply(state);
+      say(`${title}：${text}`);
+      pop(title);
+    }
+
+    function update(dt) {
+      if (!state.running || state.paused || state.over) return;
+      state.timeLeft -= dt;
+      state.nextOrder -= dt;
+      state.nextEvent -= dt;
+      state.messageTimer = Math.max(0, state.messageTimer - dt);
+      state.fanPulse = Math.max(0, state.fanPulse - dt);
+
+      state.grill.forEach((slot, index) => {
+        if (!slot) return;
+        slot.progress += dt / slot.cookTime;
+        if (slot.progress > 2.05) {
+          state.grill[index] = null;
+          state.trust -= 5;
+          state.heat += 3;
+          state.combo = 1;
+          say(`${kindName[slot.kind]}烤糊出局`);
+        }
+      });
+
+      state.orders.slice().forEach((order) => {
+        order.deadline -= dt;
+        if (order.deadline <= 0) expireOrder(order);
+      });
+
+      if (state.nextOrder <= 0) {
+        spawnOrder();
+        const pressure = 1 - state.timeLeft / state.duration;
+        state.nextOrder = 2.0 + Math.random() * 2.2 - pressure * 0.8;
+      }
+
+      if (state.nextEvent <= 0) {
+        randomEvent();
+        state.nextEvent = 10 + Math.random() * 8;
+      }
+
+      state.trust = clamp(state.trust, 0, 100);
+      state.heat = clamp(state.heat, 0, 100);
+      state.viral = clamp(state.viral, 0, 140);
+
+      if (state.viral >= 100) end("viral");
+      else if (state.trust <= 0) end("trust");
+      else if (state.heat >= 100) end("heat");
+      else if (state.timeLeft <= 0) end("time");
+    }
+
+    function topCampus() {
+      const counts = campuses.map((c) => [c.short, state.campusServed[c.id] ? 1 : 0]);
+      const served = counts.filter((item) => item[1]);
+      return served.length ? served.map((item) => item[0]).join("/") : "海淀夜风";
+    }
+
+    function end(reason) {
+      if (state.over) return;
+      state.over = true;
+      state.running = false;
+      state.trust = clamp(state.trust, 0, 100);
+      state.heat = clamp(state.heat, 0, 100);
+      state.viral = clamp(state.viral, 0, 140);
+      state.honesty = state.served ? Math.round((state.truthful / state.served) * 100) : 100;
+      if (Math.round(state.viral) > state.best) {
+        localStorage.setItem("gooseLegBestMobile", String(Math.round(state.viral)));
+      }
+
+      const titles = {
+        viral: "爆火出圈",
+        trust: "老主顾沉默",
+        heat: "舆情过载",
+        time: state.viral >= 72 ? "小圈层封神" : "夜摊收工"
+      };
+      const copies = {
+        viral: "群聊截图开始外溢，今晚归属权进入评论区。",
+        trust: "热度还有，信任先凉。透明度才是长期主义。",
+        heat: "鉴腿委员会和围观群众同时到场，摊车被舆情推着走。",
+        time: state.viral >= 72 ? "没上大热搜，但老主顾还在等下次九点。" : "火候可以，传播点还差一把孜然。"
+      };
+      const code = Math.random().toString(36).slice(2, 6).toUpperCase();
+      const share = [
+        `《鹅腿阿姨模拟器》战报 ${code}`,
+        `结局：${titles[reason]}`,
+        `热度 ${Math.round(state.viral)} / 信任 ${Math.round(state.trust)} / 舆情 ${Math.round(state.heat)} / 透明度 ${state.honesty}%`,
+        `今晚归属：${topCampus()}，派送 ${state.served} 单，流水 ${Math.round(state.cash)} 元。`,
+        "#清北人大争腿战 #姨姨腿腿饿饿 #国贸鉴腿委员会"
+      ].join("\n");
+
+      $("#resultTitle").textContent = titles[reason];
+      $("#posterTitle").textContent = titles[reason];
+      $("#resultCopy").textContent = copies[reason];
+      $("#rViral").textContent = Math.round(state.viral);
+      $("#rTrust").textContent = Math.round(state.trust);
+      $("#rHonesty").textContent = `${state.honesty}%`;
+      $("#rCash").textContent = Math.round(state.cash);
+      $("#shareText").value = share;
+      $("#resultLayer").classList.add("show");
+      render();
+    }
+
+    function setLabel(label) {
+      state.label = label;
+      if (state.tray) state.tray.label = label;
+      render();
+    }
+
+    function setSpice(spice) {
+      state.spice = spice;
+      if (state.tray) state.tray.spice = spice;
+      render();
+    }
+
+    function renderBars() {
+      $("#timeText").textContent = formatTime(state.timeLeft);
+      $("#viralText").textContent = Math.round(state.viral);
+      $("#trustText").textContent = Math.round(state.trust);
+      $("#heatText").textContent = Math.round(state.heat);
+      $("#timeBar").style.setProperty("--value", `${clamp((state.timeLeft / state.duration) * 100, 0, 100)}%`);
+      $("#viralBar").style.setProperty("--value", `${clamp(state.viral, 0, 100)}%`);
+      $("#trustBar").style.setProperty("--value", `${clamp(state.trust, 0, 100)}%`);
+      $("#heatBar").style.setProperty("--value", `${clamp(state.heat, 0, 100)}%`);
+      $("#gooseStock").textContent = state.stock.goose;
+      $("#duckStock").textContent = state.stock.duck;
+      $("#comboText").textContent = `x${state.combo}`;
+      $("#cashText").textContent = Math.round(state.cash);
+      $("#missionText").textContent = state.mission ? state.mission.text : "今晚任务已清空";
+      $("#missionReward").textContent = state.mission ? state.mission.reward : "收摊";
+    }
+
+    function renderSegments() {
+      $$("#labelGroup .seg-btn").forEach((button) => button.classList.toggle("active", button.dataset.label === state.label));
+      $$("#spiceGroup .seg-btn").forEach((button) => button.classList.toggle("active", button.dataset.spice === state.spice));
+    }
+
+    function renderTray() {
+      const tray = $("#trayBox");
+      const dispatchBtn = $("#dispatchBtn");
+      if (!state.tray) {
+        tray.className = "tray";
+        tray.innerHTML = `
+          <span class="leg-icon"></span>
+          <div class="tray-copy">
+            <b>包装台空着</b>
+            <span>先上炉，熟了点画面里的炉位取出</span>
+          </div>
+        `;
+        dispatchBtn.disabled = true;
+        return;
+      }
+      tray.className = "tray ready";
+      tray.innerHTML = `
+        <span class="leg-icon ${state.tray.kind === "duck" ? "duck" : ""}"></span>
+        <div class="tray-copy">
+          <b>${labelName[state.tray.label]} · ${spiceName[state.tray.spice]}</b>
+          <span>实际 ${kindName[state.tray.kind]}${state.tray.burnt ? " · 焦边" : ""} · ${state.tray.code}</span>
+        </div>
+      `;
+      dispatchBtn.disabled = !selectedOrder();
+    }
+
+    function renderOrders() {
+      const list = $("#ordersList");
+      if (!state.orders.length) {
+        list.innerHTML = `<article class="order-card"><div class="order-line">群聊正在刷新，先把炉火备好。</div></article>`;
+        return;
+      }
+      list.innerHTML = state.orders.map((order) => {
+        const active = order.id === state.selectedOrderId;
+        const left = clamp((order.deadline / order.maxDeadline) * 100, 0, 100);
+        const need = order.type === "goose" ? "想要鹅腿" : order.type === "duck_ok" ? "可实标鸭腿" : "烤腿都行";
+        return `
+          <article class="order-card ${active ? "active" : ""}" style="--campus: ${order.campus.color}" data-action="select-order" data-id="${order.id}">
+            <div class="order-top">
+              <b>${order.campus.name}</b>
+              <time>${Math.ceil(order.deadline)}s</time>
+            </div>
+            <div class="order-line">${order.line}</div>
+            <div class="need-row">
+              <span class="need">${need}</span>
+              <span class="need">${spiceName[order.spice]}</span>
+              <span class="need">${order.campus.line}</span>
+            </div>
+            <div class="patience"><span style="--left: ${left}%"></span></div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    function render() {
+      renderBars();
+      renderSegments();
+      renderTray();
+      renderOrders();
+    }
+
+    function resizeCanvas() {
+      const rect = canvas.getBoundingClientRect();
+      const dpr = window.devicePixelRatio || 1;
+      const width = Math.max(280, Math.floor(rect.width));
+      const height = Math.max(190, Math.floor(rect.height));
+      canvas.width = Math.floor(width * dpr);
+      canvas.height = Math.floor(height * dpr);
+      canvas.style.width = `${width}px`;
+      canvas.style.height = `${height}px`;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      canvasReady = true;
+    }
+
+    function legPath(x, y, kind, scale = 1, rotation = -0.32) {
+      ctx.save();
+      ctx.translate(x, y);
+      ctx.rotate(rotation);
+      ctx.scale(scale, scale);
+      ctx.lineWidth = 2.2;
+      ctx.strokeStyle = "#111";
+      ctx.fillStyle = kind === "duck" ? "#b64e3e" : "#c86c32";
+      ctx.beginPath();
+      ctx.ellipse(0, -2, 12, 17, 0.08, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.stroke();
+      ctx.fillStyle = "#f2d5a9";
+      ctx.beginPath();
+      ctx.roundRect(7, 9, 8, 21, 4);
+      ctx.fill();
+      ctx.stroke();
+      ctx.beginPath();
+      ctx.arc(7, 31, 5, 0, Math.PI * 2);
+      ctx.arc(15, 31, 5, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.stroke();
+      ctx.strokeStyle = "rgba(255,255,255,0.5)";
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(-7, -11);
+      ctx.quadraticCurveTo(-1, -17, 7, -9);
+      ctx.stroke();
+      ctx.restore();
+    }
+
+    function drawStage() {
+      if (!canvasReady) resizeCanvas();
+      const w = canvas.clientWidth;
+      const h = canvas.clientHeight;
+      const t = performance.now() / 1000;
+      ctx.clearRect(0, 0, w, h);
+
+      ctx.fillStyle = "#bcd1df";
+      ctx.fillRect(0, 0, w, h);
+      ctx.fillStyle = "#7d8fa0";
+      ctx.fillRect(0, h * 0.56, w, h * 0.44);
+      ctx.strokeStyle = "rgba(255,255,255,0.35)";
+      ctx.lineWidth = 2;
+      for (let y = h * 0.66; y < h; y += 28) {
+        ctx.beginPath();
+        ctx.moveTo(0, y);
+        ctx.lineTo(w, y - 24);
+        ctx.stroke();
+      }
+
+      campuses.slice(0, 4).forEach((campus, index) => {
+        const bw = Math.max(58, w / 5.5);
+        const x = 12 + index * (bw + 8);
+        const y = 13 + (index % 2) * 15;
+        ctx.fillStyle = campus.color;
+        ctx.fillRect(x, y, bw, 38);
+        ctx.strokeStyle = "#111";
+        ctx.lineWidth = 2;
+        ctx.strokeRect(x, y, bw, 38);
+        ctx.fillStyle = "#fff";
+        ctx.font = "800 12px system-ui, sans-serif";
+        ctx.fillText(campus.short, x + 8, y + 24);
+      });
+
+      const cx = w * 0.5;
+      const cy = h * 0.48;
+      ctx.fillStyle = "#111";
+      ctx.fillRect(cx - 88, cy + 70, 176, 17);
+      ctx.fillStyle = "#f1b641";
+      ctx.fillRect(cx - 92, cy + 12, 184, 62);
+      ctx.strokeStyle = "#111";
+      ctx.lineWidth = 3;
+      ctx.strokeRect(cx - 92, cy + 12, 184, 62);
+      ctx.fillStyle = "#d83a31";
+      ctx.beginPath();
+      ctx.moveTo(cx - 112, cy + 14);
+      ctx.lineTo(cx, cy - 63);
+      ctx.lineTo(cx + 112, cy + 14);
+      ctx.closePath();
+      ctx.fill();
+      ctx.stroke();
+      ctx.fillStyle = "#fff2bf";
+      ctx.beginPath();
+      ctx.moveTo(cx - 52, cy + 14);
+      ctx.lineTo(cx, cy - 63);
+      ctx.lineTo(cx + 52, cy + 14);
+      ctx.closePath();
+      ctx.fill();
+      ctx.stroke();
+      ctx.fillStyle = "#111";
+      ctx.font = "950 22px system-ui, sans-serif";
+      ctx.fillText("鹅腿", cx - 25, cy + 50);
+
+      ctx.fillStyle = "#242936";
+      ctx.fillRect(cx - 60, cy + 88, 120, 36);
+      ctx.strokeStyle = "#111";
+      ctx.strokeRect(cx - 60, cy + 88, 120, 36);
+      ctx.fillStyle = state.fanPulse > 0 ? "#ff664f" : "#d83a31";
+      for (let i = 0; i < 8; i += 1) {
+        ctx.fillRect(cx - 51 + i * 14, cy + 99 + Math.sin(t * 5 + i) * 3, 8, 15);
+      }
+
+      for (let i = 0; i < 4; i += 1) {
+        ctx.strokeStyle = "rgba(255,255,255,0.58)";
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.moveTo(cx - 38 + i * 25, cy - 2);
+        ctx.bezierCurveTo(cx - 55 + i * 25, cy - 20, cx - 20 + i * 25, cy - 31, cx - 34 + i * 25, cy - 48);
+        ctx.stroke();
+      }
+
+      const slotX = [cx - 38, cx, cx + 38];
+      state.grill.forEach((slot, index) => {
+        const x = slotX[index];
+        const y = cy + 107;
+        ctx.fillStyle = "rgba(255,255,255,0.22)";
+        ctx.strokeStyle = "#111";
+        ctx.lineWidth = 1.5;
+        ctx.beginPath();
+        ctx.roundRect(x - 19, y - 22, 38, 42, 4);
+        ctx.fill();
+        ctx.stroke();
+        if (!slot) {
+          ctx.fillStyle = "rgba(255,255,255,0.65)";
+          ctx.font = "800 11px system-ui, sans-serif";
+          ctx.fillText("空", x - 6, y + 4);
+          return;
+        }
+        legPath(x, y - 1, slot.kind, 0.52, -0.35 + Math.sin(t * 4 + slot.wobble) * 0.08);
+        const p = clamp(slot.progress, 0, 1);
+        ctx.fillStyle = slot.progress >= 1 ? "#16825b" : "#f1b641";
+        if (slot.progress > 1.55) ctx.fillStyle = "#d83a31";
+        ctx.fillRect(x - 18, y + 25, 36 * p, 5);
+      });
+
+      if (state.tray) {
+        ctx.fillStyle = "#fff";
+        ctx.strokeStyle = "#111";
+        ctx.lineWidth = 2;
+        ctx.fillRect(cx + 78, cy + 76, 66, 47);
+        ctx.strokeRect(cx + 78, cy + 76, 66, 47);
+        legPath(cx + 111, cy + 99, state.tray.kind, 0.53);
+      }
+
+      state.orders.forEach((order, index) => {
+        const x = 38 + index * 52;
+        const y = h * 0.77 + Math.sin(t * 2 + index) * 4;
+        ctx.fillStyle = order.campus.color;
+        ctx.beginPath();
+        ctx.arc(x, y, 14, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.strokeStyle = "#111";
+        ctx.lineWidth = 2;
+        ctx.stroke();
+        ctx.fillStyle = "#fff";
+        ctx.font = "800 11px system-ui, sans-serif";
+        ctx.fillText(order.campus.short.slice(0, 2), x - 11, y + 4);
+      });
+
+      ctx.fillStyle = "rgba(255,255,255,0.88)";
+      ctx.strokeStyle = "#111";
+      ctx.lineWidth = 2;
+      const msgW = Math.min(w - 22, 390);
+      ctx.fillRect(11, h - 43, msgW, 32);
+      ctx.strokeRect(11, h - 43, msgW, 32);
+      ctx.fillStyle = "#111";
+      ctx.font = "850 12px system-ui, sans-serif";
+      const text = state.paused ? "摊车暂停，群聊没停" : state.message;
+      ctx.fillText(text.slice(0, 24), 21, h - 22);
+    }
+
+    function handleCanvasTap(event) {
+      const rect = canvas.getBoundingClientRect();
+      const x = event.clientX - rect.left;
+      const y = event.clientY - rect.top;
+      const w = canvas.clientWidth;
+      const h = canvas.clientHeight;
+      const cx = w * 0.5;
+      const cy = h * 0.48;
+      const slots = [cx - 38, cx, cx + 38];
+      for (let i = 0; i < slots.length; i += 1) {
+        const sx = slots[i];
+        const sy = cy + 107;
+        if (x >= sx - 28 && x <= sx + 28 && y >= sy - 34 && y <= sy + 36) {
+          takeSlot(i);
+          return;
+        }
+      }
+    }
+
+    function tick(now) {
+      const dt = Math.min(0.08, (now - lastFrame) / 1000);
+      lastFrame = now;
+      update(dt);
+      drawStage();
+      render();
+      requestAnimationFrame(tick);
+    }
+
+    async function copyShare() {
+      const text = $("#shareText").value;
+      try {
+        await navigator.clipboard.writeText(text);
+        toast("战报已复制");
+      } catch (error) {
+        $("#shareText").focus();
+        $("#shareText").select();
+        toast("已选中文案");
+      }
+    }
+
+    document.addEventListener("click", (event) => {
+      const target = event.target.closest("[data-action]");
+      if (!target) return;
+      const action = target.dataset.action;
+      if (action === "start") start();
+      if (action === "practice") {
+        pop("热搜预演");
+        toast("评论区已开始争归属");
+      }
+      if (action === "restart") reset(true);
+      if (action === "pause") {
+        if (!state.running || state.over) return;
+        state.paused = !state.paused;
+        say(state.paused ? "摊车暂停" : "继续开摊");
+        render();
+      }
+      if (action === "cook") cook(target.dataset.kind);
+      if (action === "fan") fan();
+      if (action === "label") setLabel(target.dataset.label);
+      if (action === "spice") setSpice(target.dataset.spice);
+      if (action === "dispatch") dispatch();
+      if (action === "select-order") {
+        state.selectedOrderId = target.dataset.id;
+        buzz(8);
+        render();
+      }
+      if (action === "copy") copyShare();
+    });
+
+    canvas.addEventListener("pointerdown", handleCanvasTap);
+    window.addEventListener("resize", () => {
+      canvasReady = false;
+      resizeCanvas();
+      drawStage();
+    });
+
+    if (window.CanvasRenderingContext2D && !CanvasRenderingContext2D.prototype.roundRect) {
+      CanvasRenderingContext2D.prototype.roundRect = function roundRect(x, y, width, height, radius) {
+        const r = Math.min(radius, width / 2, height / 2);
+        this.beginPath();
+        this.moveTo(x + r, y);
+        this.arcTo(x + width, y, x + width, y + height, r);
+        this.arcTo(x + width, y + height, x, y + height, r);
+        this.arcTo(x, y + height, x, y, r);
+        this.arcTo(x, y, x + width, y, r);
+        this.closePath();
+        return this;
+      };
+    }
+
+    reset(false);
+    resizeCanvas();
+    requestAnimationFrame(tick);
+  </script>
+</body>
+</html>
